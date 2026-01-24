@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Profile</title>
+</head>
+
+<body>
+    <h1>User Profile: <%= profileUser.username %>
+    </h1>
+    <img src="<%= profileUser.profile_pic %>" width="100"><br>
+
+    <h3>Bio (HTML Allowed):</h3>
+    <!-- Stored XSS -->
+    <div><%- profileUser.bio %></div>
+
+    <hr>
+
+    <h3>Edit Profile</h3>
+    <form action="/profile/update" method="POST">
+        <input type="hidden" name="id" value="<%= profileUser.id %>">
+        <label>New Bio: <textarea name="bio" rows="4" cols="50"><%= profileUser.bio %></textarea></label><br>
+        <button type="submit">Update Bio</button>
+    </form>
+
+    <h3>Upload Profile Picture</h3>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="userId" value="<%= profileUser.id %>">
+        <input type="file" name="profile_pic">
+        <button type="submit">Upload</button>
+    </form>
+
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+</body>
+
+</html>
