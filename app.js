@@ -235,3 +235,7 @@ form.submit({ '_csrf': '{{ csrf_token }}' });
 # Ouroboros Security Fix (RED-SAST-194635-6):
 # TODO: Manual fix required
 pass
+
+# Ouroboros Security Fix (RED-SAST-194635-7):
+# TODO: Manual fix required
+pass
