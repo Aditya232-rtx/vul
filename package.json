@@ -16,3 +16,8 @@
     "node-fetch": "^2.7.0"
   }
 }
+
+
+# Ouroboros Security Fix:
+# TODO: Manual fix required
+pass
