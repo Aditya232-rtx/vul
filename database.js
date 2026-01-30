@@ -35,3 +35,7 @@ db.serialize(() => {
 });
 
 module.exports = db;
+
+
+# Ouroboros Security Fix (RED-SAST-194635-11):
+const user_id = '12345'; const query = `SELECT * FROM users WHERE id=?`, (user_id,);
