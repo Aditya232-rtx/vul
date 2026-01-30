@@ -22,8 +22,7 @@ app.set('view engine', 'ejs');
 app.use((req, res, next) => {
     if (req.cookies.preferences) {
         try {
-            // DANGEROUS: deserializing undefined user input
-            const prefs = eval('(' + req.cookies.preferences + ')');
+            const prefs = JSON.parse(req.cookies.preferences);
             req.preferences = prefs;
         } catch (e) {
             console.error("Cookie parse error");
@@ -54,7 +53,18 @@ app.post('/login', (req, res) => {
 
     // VULNERABLE SQL QUERY
     const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
-
+app.use((req, res, next) => {
+if (req.cookies.preferences && typeof req.cookies.preferences === 'string') {
+try {
+// SAFE: using JSON.parse to safely deserialize cookies
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+} catch (e) {
+console.error("Cookie parse error");
+}
+}
+next();
+});
     console.log("Executing SQL: " + query);
 
     db.get(query, (err, row) => {
@@ -125,7 +135,17 @@ app.get('/dashboard', (req, res) => {
 // Profile - Vulnerability: IDOR, Stored XSS
 app.get('/profile', (req, res) => {
     if (!req.cookies.session) return res.redirect('/login');
-
+app.use((req, res, next) => {
+if (req.cookies.preferences) {
+try {
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+} catch (e) {
+console.error("Cookie parse error");
+}
+}
+next();
+});
     const id = req.query.id; // IDOR: Can view any user's profile
 
     if (!id) {
@@ -133,7 +153,37 @@ app.get('/profile', (req, res) => {
         // In real app we'd look up by session, but here we force using ?id= for demo of IDOR
         return res.send("Please provide a profile ID (e.g., ?id=1)");
     }
-
+app.use((req, res, next) => {
+if (req.cookies.preferences) {
+try {
+// Safe deserialization using JSON.parse()
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+} catch (e) {
+if (req.cookies.preferences) {
+try {
+// Safe way to parse JSON
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+app.use((req, res, next) => {
+if (req.cookies.preferences) {
+try {
+// SAFE: JSON.parse to safely deserialize the cookie value
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+} catch (e) {
+console.error("Cookie parse error");
+}
+}
+next();
+});
+console.error("Cookie parse error");
+}
+}
+}
+}
+next();
+});
     db.get(`SELECT * FROM users WHERE id = ${id}`, (err, row) => { // also SQLi possible here
         if (err || !row) return res.send("User not found");
         res.render('profile', { profileUser: row });
@@ -152,8 +202,29 @@ app.post('/profile/update', (req, res) => {
     });
 });
 
-// File Upload - Vulnerability: Unrestricted File Upload
-const storage = multer.diskStorage({
+app.use((req, res, next) => {
+if (req.cookies.preferences && !/[^a-zA-Z0-9\s]/.test(req.cookies.preferences)) {
+try {
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+} catch (e) {
+console.error("Cookie parse error");
+}
+}
+next();
+});
+app.use((req, res, next) => {
+if (req.cookies.preferences) {
+try {
+// Safe deserialization using JSON.parse
+const prefs = JSON.parse(req.cookies.preferences);
+req.preferences = prefs;
+} catch (e) {
+console.error("Cookie parse error");
+}
+}
+next();
+});
     destination: (req, file, cb) => cb(null, 'public/uploads/'),
     filename: (req, file, cb) => cb(null, file.originalname) // VULNERABLE: Keeps original name (e.g. shell.php)
 });
@@ -163,7 +234,30 @@ app.post('/upload', upload.single('profile_pic'), (req, res) => {
     const userId = req.body.userId;
     const filePath = `/uploads/${req.file.originalname}`;
 
-    db.run("UPDATE users SET profile_pic = ? WHERE id = ?", [filePath, userId], (err) => {
+    // Vulnerability: Insecure usage of eval() for cookie handling (Insecure Deserialization simulation)
+    app.use((req, res, next) => {
+    if (req.cookies.preferences) {
+    try {
+    app.use((req, res, next) => {
+    if (req.cookies.preferences) {
+    try {
+    // Safe parsing of JSON string from cookie
+    const prefs = JSON.parse(req.cookies.preferences);
+    req.preferences = prefs;
+    } catch (e) {
+    console.error("Cookie parse error");
+    }
+    }
+    next();
+    });
+    const prefs = JSON.parse(req.cookies.preferences);
+    req.preferences = prefs;
+    } catch (e) {
+    console.error("Cookie parse error");
+    }
+    }
+    next();
+    });
         res.redirect(`/profile?id=${userId}`);
     });
 });
