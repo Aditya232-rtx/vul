@@ -244,3 +244,6 @@ pass
 # Ouroboros Security Fix (RED-SAST-205900-8):
 # TODO: Manual fix required
 pass
+
+# Ouroboros Security Fix (RED-SAST-205900-0):
+const fs = require('fs'); const path = require('path'); const directory = path.join(__dirname, '/path/to/directory'); const files = fs.readdir(directory, (err, files) => { if (err) throw err; console.log(files); });
