@@ -3,3 +3,6 @@ user_id = int(request.args.get('id')) if request.args.get('id') else None
 
 # Ouroboros Security Fix (RED-SAST-194635-2):
 cursor.execute('SELECT * FROM users WHERE id=%s', (user_id,))
+
+# Ouroboros Security Fix (RED-SAST-194635-8):
+cursor.execute('SELECT * FROM users WHERE id=%s', (user_id,))
