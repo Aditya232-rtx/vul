@@ -6,3 +6,6 @@ cursor.execute('SELECT * FROM users WHERE id=%s', (user_id,))
 
 # Ouroboros Security Fix (RED-SAST-194635-8):
 cursor.execute('SELECT * FROM users WHERE id=%s', (user_id,))
+
+# Ouroboros Security Fix (RED-SAST-194635-9):
+os.path.join('uploads', safe_filename(request.files['file'].filename))
