@@ -232,3 +232,7 @@ pass
 # Ouroboros Security Fix (RED-SAST-205900-3):
 # TODO: Manual fix required
 pass
+
+# Ouroboros Security Fix (RED-SAST-205900-5):
+# TODO: Manual fix required
+pass
