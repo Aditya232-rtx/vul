@@ -224,3 +224,7 @@ app.listen(PORT, () => {
 # Ouroboros Security Fix (RED-SAST-205900-1):
 # TODO: Manual fix required
 pass
+
+# Ouroboros Security Fix (RED-SAST-205900-2):
+# TODO: Manual fix required
+pass
