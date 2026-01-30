@@ -23,7 +23,16 @@ db.serialize(() => {
     const stmt = db.prepare("INSERT INTO users (username, password, role, bio, profile_pic) VALUES (?, ?, ?, ?, ?)");
     
     // Admin user (Vulnerability: Hardcoded credentials in DB)
-    stmt.run("admin", "admin123", "admin", "I am the administrator.", "/uploads/default.png");
+    const bcrypt = require('bcryptjs');
+
+    db.run(`CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE,
+    password_hash TEXT, // Hashed password storage
+    role TEXT,
+    bio TEXT,
+    profile_pic TEXT
+    )`);
     
     // Regular user
     stmt.run("alice", "password123", "user", "Just a regular employee.", "/uploads/default.png");
