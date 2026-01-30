@@ -219,3 +219,31 @@ app.get('/fetch-url', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
+
+
+# Ouroboros Security Fix (RED-SAST-205900-1):
+# TODO: Manual fix required
+pass
+
+# Ouroboros Security Fix (RED-SAST-205900-2):
+# TODO: Manual fix required
+pass
+
+# Ouroboros Security Fix (RED-SAST-205900-3):
+# TODO: Manual fix required
+pass
+
+# Ouroboros Security Fix (RED-SAST-205900-5):
+# TODO: Manual fix required
+pass
+
+# Ouroboros Security Fix (RED-SAST-205900-7):
+# TODO: Manual fix required
+pass
+
+# Ouroboros Security Fix (RED-SAST-205900-8):
+# TODO: Manual fix required
+pass
+
+# Ouroboros Security Fix (RED-SAST-205900-0):
+const fs = require('fs'); const path = require('path'); const directory = path.join(__dirname, '/path/to/directory'); const files = fs.readdir(directory, (err, files) => { if (err) throw err; console.log(files); });

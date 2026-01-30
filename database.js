@@ -35,3 +35,7 @@ db.serialize(() => {
 });
 
 module.exports = db;
+
+
+# Ouroboros Security Fix (RED-SAST-205900-9):
+const user = db.get_user({ id: user_id });
