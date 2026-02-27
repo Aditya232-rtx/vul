@@ -1,39 +1,12 @@
-<!DOCTYPE html>
-<html>
+import sqlite3
 
-<head>
-    <title>Dashboard</title>
-</head>
+# Ensure the input is a string
+if isinstance(user_input, str):
+    query = f"SELECT * FROM users WHERE name = ?"
+    with sqlite3.connect('database.db') as conn:
+        cursor = conn.cursor()
+        cursor.execute(query, (user_input,))
+        users = cursor.fetchall()
 
-<body>
-    <h1>Dashboard</h1>
-    <p>Logged in as: <%= user.username %>
-    </p>
-    <p><a href="/logout">Logout</a> | <a href="/admin">Admin Panel</a> | <a href="/profile?id=1">My Profile</a></p>
-
-    <hr>
-
-    <h2>Search Users</h2>
-    <form action="/dashboard" method="GET">
-        <input type="text" name="q" placeholder="Search...">
-        <button type="submit">Search</button>
-    </form>
-
-    <!-- Reflected XSS here because we use <%- %> instead of <%= %> or just string concatenation in backend -->
-    <p><%- message %></p>
-
-    <h3>User Directory</h3>
-    <ul>
-        <% users.forEach(function(u) { %>
-            <li><a href="/profile?id=<%= u.id %>">
-                    <%= u.username %>
-                </a></li>
-            <% }); %>
-    </ul>
-
-    <hr>
-    <h3>Tools</h3>
-    <p><a href="/fetch-url?url=http://google.com">Test Connectivity (SSRF)</a></p>
-</body>
-
-</html>
+else:
+    print("User input is not a string")
