@@ -1,0 +1,4 @@
+app.get('/user/:id', (req, res) => {
+    const userId = req.params.id || 'default';
+    res.redirect(`/profile/${encodeURIComponent(userId)}`);
+});

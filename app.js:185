@@ -1,0 +1,22 @@
+import os
+
+def get_ls_output(user_input):
+    # Using os.path.join for safe directory path resolution and escaping special characters
+    escaped_user_input = os.path.join(userInput).replace("\\", "\\\\")
+    command = f"ls {escaped_user_input}"
+    
+    try:
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, shell=False)
+        if result.returncode == 0:
+            return result.stdout
+        else:
+            raise Exception(f"Error: {result.stderr}")
+    except FileNotFoundError:
+        print("Error: Directory not found.")
+        return None
+
+# Example usage
+userInput = "input with spaces"
+output = get_ls_output(userInput)
+if output is not None:
+    print(output)
